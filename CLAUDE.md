@@ -14,6 +14,15 @@ Leia `CONSTRAINTS.md` antes de escrever código. Não o enfraqueça para uma mud
 - Na fase Review: `pnpm check:full`.
 - O `main` é protegido: todo trabalho vai num branch e entra por pull request, com merge só depois do CI verde. Nunca dê push direto no `main`.
 
+## CodeGraph
+
+- O TypeScript de `src/`, `scripts/` e `tests/` está indexado pelo CodeGraph (MCP em `.mcp.json`). Para entender ou editar esse
+  código, use `codegraph_explore` antes de `Grep`/`Read`: uma chamada com os nomes dos símbolos devolve o código com os
+  callers. Trate o código que ele devolve como já lido.
+- Fora do índice: specs e docs em Markdown, `migrations/` (SQL), `docker/`, `.env*` e `.dogfood/`. Ali vale `Grep`/`Read`.
+- Se a resposta trouxer o aviso de arquivo pendente de sync, leia esse arquivo direto. `.codegraph/` é local, nunca commitar.
+- Indexar (`codegraph init`/`index`) é decisão do dono, não do agente.
+
 ## Workflow: agent-skills (addyosmani/agent-skills)
 
 O plugin `agent-skills@addy-agent-skills` está instalado no escopo deste projeto (`.claude/settings.json`).
@@ -63,7 +72,7 @@ Modelo e esforço das personas e dos agentes de fase ficam no frontmatter de `.c
 | `code-reviewer`          | fase Review; fan-out do ship                        | opus / high      | só leitura + Bash      |
 | `security-auditor`       | fan-out do ship                                     | sonnet / high    | só leitura + Bash      |
 | `simplifier`             | `agent-skills:code-simplify` (opcional)             | sonnet / medium  | todas                  |
-| `Explore` (override)     | busca e localização no repositório                  | haiku / low      | Read, Grep, Glob, Bash |
+| `Explore` (override)     | busca e localização no repositório                  | haiku / low      | Read, Grep, Glob, Bash, codegraph |
 
 O Ship fica no orquestrador: ele roda `agent-skills:ship`, que faz o fan-out para `code-reviewer`, `security-auditor` e `test-engineer`, e o merge e a decisão go/no-go também ficam no orquestrador. As personas `web-performance-auditor` e `accessibility-auditor` do plugin usam o padrão do `settings.json`.
 
