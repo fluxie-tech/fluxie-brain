@@ -18,7 +18,8 @@ Leia `CONSTRAINTS.md` antes de escrever código. Não o enfraqueça para uma mud
 
 - O TypeScript de `src/`, `scripts/` e `tests/` está indexado pelo CodeGraph (MCP em `.mcp.json`). Para entender ou editar esse
   código, use `codegraph_explore` antes de `Grep`/`Read`: uma chamada com os nomes dos símbolos devolve o código com os
-  callers. Trate o código que ele devolve como já lido.
+  callers. Trate o código que ele devolve como já lido. O hook `.claude/hooks/block-code-search.mjs` nega `Grep`/`Glob`
+  nessas pastas; um `path` ou `glob` que aponte para docs, configs ou outra pasta passa.
 - Fora do índice: specs e docs em Markdown, `migrations/` (SQL), `docker/`, `.env*` e `.dogfood/`. Ali vale `Grep`/`Read`.
 - Se a resposta trouxer o aviso de arquivo pendente de sync, leia esse arquivo direto. `.codegraph/` é local, nunca commitar.
 - Indexar (`codegraph init`/`index`) é decisão do dono, não do agente.
